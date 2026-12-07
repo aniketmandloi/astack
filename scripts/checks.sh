@@ -14,7 +14,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 2
 head=$(git rev-parse HEAD) || exit 2
 dir=$(git rev-parse --git-path astack)
 report="$dir/checks-$head.txt"
-clean() { [ -z "$(git status --porcelain)" ]; }
+clean() { local status; status=$(git status --porcelain) && [ -z "$status" ]; }
 unchanged() { [ "$(git rev-parse HEAD)" = "$head" ] && clean; }
 
 case "${1:-}" in
@@ -52,7 +52,7 @@ case "${1:-}" in
       mkdir -p "$dir"
       mv "$result" "$report"
     else
-      echo "Not saved: the tree had uncommitted changes, or HEAD moved, while the checks ran."
+      echo "Not saved: HEAD moved, or the tree was not verifiably clean, while the checks ran."
       rm -f "$result"
     fi
     rm -f "$out"
