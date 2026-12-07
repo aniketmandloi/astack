@@ -55,9 +55,9 @@ Work one problem at a time, in this order, then wait for checks with
    `main`: `git fetch origin && git rebase origin/main`. Resolve purely mechanical conflicts
    yourself, such as imports, lockfiles, or adjacent edits. Send any conflict that touches
    logic, with both sides and the issue's goal, to the agent that wrote the code when this
-   session still has it (Load), and otherwise to a fresh builder. Run the project's checks
-   through `../../scripts/checks.sh run`, as in the **build** skill's verify step, then push to
-   the verified head remote with the explicit lease from Checkout step 6.
+   session still has it, and otherwise to a fresh agent of the issue's tier (Load). Run the
+   project's checks through `../../scripts/checks.sh run`, as in the **build** skill's verify
+   step, then push to the verified head remote with the explicit lease from Checkout step 6.
 2. **Red checks** (`gh pr checks <pr>`). Read the failure with `gh run view <run-id>
    --log-failed`. If it looks flaky, rerun it once (`gh run rerun <run-id> --failed`). The same
    failure twice is real: brief the tier with the log and the goal.
