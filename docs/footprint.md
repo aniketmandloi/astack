@@ -46,7 +46,7 @@ The footprint can grow later: rerun `/astack:setup` and add items.
 | Not managed | How the skills behave |
 |---|---|
 | `agents-md` | Agents read the repo's own `AGENTS.md` or `CLAUDE.md`. Briefs still carry AStack's rules |
-| `ci` | "Checks" means the repo's own required checks, or every check on the PR when none are required. Slop rules are enforced by the deslop pass and review only |
+| `ci` | "Checks" means the repo's own required checks, or every check on the PR when none are required. Slop rules are enforced by local checks and review only |
 | `merge` | Merge with a method the repo allows: rebase if allowed (`gh api repos/{owner}/{repo} --jq '{allow_rebase_merge,allow_merge_commit,allow_squash_merge}'`), else a merge commit, else squash. Tell the user when squash would collapse the PR's commits |
 | `deploy` | Deploy tracking uses the repo's own workflow that deploys on pushes to the default branch, if the scout finds one. Otherwise there's no deploy evidence, and a merge counts as done once checks on the default branch pass. `ship` doesn't run: AStack doesn't manage delivery in this repo |
 | `ruleset` | Nothing on GitHub blocks a merge on failing checks, so AStack's own merge gates still require them |

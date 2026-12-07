@@ -80,7 +80,7 @@ autonomy overrides.
 After each unit, update the run issue's Scope, Progress, Decided by astack mode, and Waiting
 on you. Re-read the run issue rather than trusting memory once the conversation is long.
 
-No gate is skipped in a run. Test-first, deslop, review, and CI all apply as they do in the
+No gate is skipped in a run. Test-first, review with its slop check, and CI all apply as they do in the
 skills. Pass the reviewer from Grant to every **build**, **fix**, and **review**, so none of
 them asks. When a unit fails the same way twice, stop working on it, record what was tried
 under Waiting on you, and move on to the next unit.

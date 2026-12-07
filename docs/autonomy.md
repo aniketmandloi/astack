@@ -13,9 +13,9 @@ is recorded in the run issue.
   takes the conventional choice for the product's kind.
 - **Drafts**: files specs, slice lists, and acceptance criteria without waiting for approval.
 - **Merging**: merges a PR into `main` (rebase when allowed, `docs/footprint.md`) when, at its
-  current head commit, its checks are green (the `ci` check, when AStack manages CI), the deslop pass is clean (for a `tier:small` change, which skips that pass, the
-  review's slop check stands in), and the review verdict is "ready". The merge is pinned to
-  that commit with `--match-head-commit` (`docs/github.md`). This deploys to development only.
+  current head commit, its checks are green (the `ci` check, when AStack manages CI) and its
+  review verdict, which covers the slop rules, is "ready". The merge is pinned to that commit
+  with `--match-head-commit` (`docs/github.md`). This deploys to development only.
 - **Routine GitHub work**: issues, labels, branches, PRs, comments, agent spawns.
 
 Every skill step that says "show the user", "get the user's confirmation", or "wait" becomes

@@ -216,7 +216,7 @@ blocker and no assignee, oldest first.
   - `<command>`: <result> (measured)
 
   ## Deslop
-  <the number of rounds, and each finding by slop rule number, or "skipped: tier:small">
+  <the review rounds with slop findings, and each finding by slop rule number, or "none">
 
   ## Environments
   <new variables and secrets per environment, migrations, and rollout notes>

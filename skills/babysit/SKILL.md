@@ -62,7 +62,8 @@ Work one problem at a time, in this order, then wait for checks with
    or a bot. Judge each on its merits. Fix a real problem through the tier. Answer noise with
    a concrete reason in a reply, and change no code for it. Never dismiss a human's review.
 
-Every fix passes the **build** skill's verify and deslop steps before it is pushed.
+Every fix passes the **build** skill's verify step before it is pushed. The review of the new
+commits under "Done or stuck" checks its slop.
 
 ## Done or stuck
 

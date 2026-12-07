@@ -43,8 +43,8 @@ that worked for me from each of them and built AStack around that rule.
 - **Each task gets the right model.** Hard code goes to Opus at high effort, small edits to
   Opus at medium, and searching and GitHub chores to Haiku. I don't pick a model per task.
 - **No slop ships.** One list of slop rules covers code and prose. The agent writing the code
-  gets the list in its brief, a fresh agent checks the diff against it before the PR opens
-  and again in review, and a CI check blocks the merge on the rules a linter can catch.
+  gets the list in its brief, a fresh agent checks the diff against it in review before the PR
+  opens, and a CI check blocks the merge on the rules a linter can catch.
 - **Development and production are separate from day one.** Each has its own environment,
   secrets, and data. Merging to `main` deploys to development. Only a release I create reaches
   production, and I can roll back to the previous release.
@@ -163,7 +163,7 @@ The first slices are always the same three:
 ```
 
 That one command runs the whole loop:
-1. The right-tier agent builds the slice test-first, and it gets verified and deslopped.
+1. The right-tier agent builds the slice test-first, and it gets verified.
 2. A fresh agent reviews the branch before anything is pushed. Fixes get a delta review that
    covers only the new commits, not the whole PR again.
 3. Once the review is clean, the `pr` skill opens one PR. Its description has a summary, a
@@ -233,7 +233,7 @@ the production deploy. If the deploy fails, it offers to roll back to the previo
 
 ```
 /astack:help                    where am I, what's waiting on me, what to run next
-/astack:help how does deslop work?
+/astack:help how are slop rules enforced?
 /astack:astack "anything"       routes the request to the right skill and starts it
 ```
 

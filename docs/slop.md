@@ -1,9 +1,9 @@
 # Slop
 
 Slop is anything in a change that a careful senior engineer would delete in review. Nothing on
-this list ships. Agents that write code get this file in their brief. Before a PR opens, a
-deslop pass checks every diff except small contained ones against it. `review` checks every
-PR against it and treats any hit as "changes needed".
+this list ships. Agents that write code get this file in their brief. `review` checks every
+change against it in a fresh context before its PR opens, and again on every later push, and
+treats any hit as "changes needed".
 CI enforces the mechanical rules (see "CI gate" below).
 
 ## Code
@@ -58,7 +58,7 @@ docs, and UI copy.
 
 When AStack manages `ci` (`docs/footprint.md`), `setup` (or the walking-skeleton slice) wires
 the mechanical rules into the required `ci` check, so a hit blocks the merge. When it doesn't,
-the deslop pass and `review` enforce them instead. The gate is:
+the local checks in `build`'s verify step and `review` enforce them instead. The gate is:
 
 - The stack's linter, configured to fail on rules 1, 3, and 8: unused variables and imports,
   console or debug calls, explicit `any`, and suppression comments without a reason.
@@ -68,5 +68,4 @@ the deslop pass and `review` enforce them instead. The gate is:
 - A grep step over the PR's changed lines that fails on rule 4 markers without an issue
   link, and on merge-conflict markers.
 
-The judgment rules (5, 6, 7, 9, 10, 11, 12, 13) can't be linted. The deslop pass and `review`
-cover them.
+The judgment rules (5, 6, 7, 9, 10, 11, 12, 13) can't be linted. `review` covers them.
