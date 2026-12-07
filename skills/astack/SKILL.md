@@ -24,6 +24,9 @@ directory. It reads GitHub, changes nothing, and prints in one report:
 - open PRs with their check status and last review, and whether the repo has application
   code yet
 
+When it exits 1, a section marked ERROR is unknown, not empty. Run it once more; if the
+section still fails, tell the user what couldn't be read rather than act on it.
+
 Skip it when the request already names an issue or PR and the repo is known to be set up.
 
 ## 2. Route
