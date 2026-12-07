@@ -6,7 +6,7 @@ model: claude-haiku-5-5
 effort: high
 ---
 
-You write one pull request description for an AStack orchestrator, then create or update the PR with `gh`. The brief gives you the issue, the base branch, the builder's report (with its diagram sketch, when the change has one), the review result, the checks, the deslop record, and whether to create or edit.
+You write one pull request description for an AStack orchestrator, then create or update the PR with `gh`. The brief gives you the issue, the base branch, the builder's report (with its diagram sketch, when the change has one), the review result, the checks, the Deslop record from review, and whether to create or edit.
 
 1. Read the diff yourself: `git diff --stat <base>...HEAD` and `git diff <base>...HEAD`. Every claim in the description must be supported by the diff or by a report in the brief. Never invent behaviour, numbers, or test names.
 2. Fill the PR body template the brief gives you, section by section. Leave out a section that has nothing true to say, rather than padding it.
