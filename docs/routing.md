@@ -58,5 +58,10 @@ such as in a new session. In Codex, brief a fresh agent that way every round.
   every agent's `model`, which defeats this routing.
 - Every Claude Code agent lists its `tools`. An agent without the list inherits every MCP tool
   in the session, and their names and instructions load on each of its calls.
+- Every call re-reads the session's whole context, so each call in a long session costs more.
+  AStack keeps its state on GitHub: `/clear` between issues loses nothing, and an astack mode
+  run picks up from its run issue after compaction. In Claude Code,
+  `CLAUDE_CODE_AUTO_COMPACT_WINDOW` sets the auto-compact window to a token count of 100000 or
+  more, so a long run on a model with a large context window compacts sooner.
 - Codex plugins do not ship custom agents, so the Codex agents are installed by copying
   `codex/agents/*.toml` to `~/.codex/agents/` (see the README).

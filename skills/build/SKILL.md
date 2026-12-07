@@ -97,3 +97,7 @@ unless the user chose `agent`.
 
 Run the **babysit** skill. It handles anything that only shows up once the PR is open (a red CI
 run, a conflict, a comment) and keeps the PR merge-ready. Merging stays the user's call.
+
+Outside astack mode, end with one line: the work is on GitHub, so `/clear` (a new session in
+Codex) before the next issue loses nothing, and `/astack:help` (Codex: `$help`) picks up from
+there.
