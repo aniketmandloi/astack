@@ -31,4 +31,4 @@ Conventions: `../../docs/github.md`. Routing: `../../docs/routing.md`.
 7. **Hands-on checks** for a user-facing bug, as in the **build** skill
    (`../../docs/app-checks.md`): the reproduction steps become the first check, and the
    expected result is the fixed behaviour.
-8. **Babysit** the PR, as in the **build** skill.
+8. **Babysit** the PR, as in the **build** skill, and end with its closing line.
