@@ -28,8 +28,8 @@ clean() { local status; status=$(git status --porcelain) && [ -z "$status" ]; }
 unchanged() { [ "$(git rev-parse HEAD)" = "$head" ] && clean; }
 
 if [ "$mode" = show ]; then
-  if clean && [ -f "$report" ]; then
-    cat "$report"
+  if clean && [ -f "$report" ] && saved=$(cat "$report") && [ -n "$saved" ]; then
+    printf '%s\n' "$saved"
     exit 0
   fi
   echo "No checks report for $head with these commands and a clean tree."
