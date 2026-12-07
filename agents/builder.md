@@ -1,6 +1,7 @@
 ---
 name: builder
 description: AStack's heavy coder. Use for difficult code work - new features, multi-file or cross-module changes, architecture, refactors, data migrations, security-sensitive code, root-cause debugging, walking skeletons, and code review. Give it a self-contained brief (goal, issue body, acceptance criteria, branch).
+tools: Read, Edit, Write, Bash, Grep, Glob, WebFetch, WebSearch
 model: claude-opus-5-5
 effort: high
 ---
