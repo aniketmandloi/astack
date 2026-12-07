@@ -14,7 +14,8 @@ writes it (`../../docs/routing.md`).
    - the issue it closes: its goal, acceptance criteria, and title
    - the base branch (the default branch) and the branch's head SHA
    - the builder's report, with its diagram sketch when there is one
-   - the review result (`Reviewed at <sha>`), the checks run, and the Deslop record from review
+   - the review result (`Reviewed at <sha>`), the checks report for the head commit
+     (`../../scripts/checks.sh show`), and the Deslop record from review
    - for a fix: the root cause
 
    **build** and **fix** pass all of these in. When it's called on its own, for a branch

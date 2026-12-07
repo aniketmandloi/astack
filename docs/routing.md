@@ -24,8 +24,10 @@ To change a tier, edit one line in `agents/<name>.md` (Claude Code) or
 A brief is self-contained: the agent sees none of the conversation. Open it with the goal in
 one sentence (what the work gives its user), then the issue number and body, its acceptance
 criteria, the branch, the facts already found, and what to return.
-For the builder and tweaker, include the full text of `docs/slop.md`. For the clerk, include
-the exact `gh` commands from `docs/github.md` it should use.
+For the builder and tweaker, include the full text of `docs/slop.md`, the project's check
+commands, and the absolute path of `scripts/checks.sh`, which saves the checks report for the
+commit (the **build** skill's verify step). For the clerk, include the exact `gh` commands from
+`docs/github.md` it should use.
 
 **Fix rounds**: review findings, failed checks, red CI, and conflicts that touch logic go back
 to the agent that wrote the code. In Claude Code, continue it with SendMessage, using the agent
