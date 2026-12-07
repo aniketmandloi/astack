@@ -45,5 +45,7 @@ the exact `gh` commands from `docs/github.md` it should use.
   environment variable; `xhigh` and `max` are Opus-only.
 - Setting `CLAUDE_CODE_SUBAGENT_MODEL` with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` overrides
   every agent's `model`, which defeats this routing.
+- Every Claude Code agent lists its `tools`. An agent without the list inherits every MCP tool
+  in the session, and their names and instructions load on each of its calls.
 - Codex plugins do not ship custom agents, so the Codex agents are installed by copying
   `codex/agents/*.toml` to `~/.codex/agents/` (see the README).
