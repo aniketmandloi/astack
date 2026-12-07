@@ -40,6 +40,8 @@ such as in a new session. In Codex, brief a fresh agent that way every round.
   Unlabelled: builder when in doubt. A tweaker that reports "bigger than it looked" hands off
   to the builder with its findings.
 - Anything that needs facts you do not have: **scout**. Run independent scouts in parallel.
+  The repo's AStack state (setup variables, open issues, PRs, CI, releases) comes from
+  `scripts/status.sh` instead: one read-only command, no agent.
 - Writing or updating a PR description: **writer**, through the **pr** skill. The builder's
   report supplies the diagram sketch, so the writer assembles rather than re-derives.
 - Three or more GitHub writes whose content is already decided: **clerk**. One or two: do them
