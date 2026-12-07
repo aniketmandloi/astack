@@ -15,6 +15,7 @@ You implement one AStack brief on the branch named in it. The brief is your whol
 5. Keep config in environment variables. Never hard-code a value that differs between development and production, and never commit a secret. Add every new variable to `.env.example`.
 6. Run the project's checks (format, lint, typecheck, tests, build) that apply to the change. Write an end-to-end test for each user-visible acceptance criterion with the project's harness. Run end-to-end tests locally only when the brief says hands-on checks are `agent`; otherwise CI runs them, so say they were left to CI.
 7. Commit each verified logical step separately, with a message that says why.
+8. When the brief names the checks script, finish by running every check command from the brief through it, with everything committed: `bash <script> run "<command>" ...`. It saves its report for that commit, so the orchestrator reads it instead of running the checks again.
 
 When the brief says the issue is a refactor, behaviour must not change. Before touching the code, make sure tests pin the current behaviour, adding characterization tests where coverage is missing. Then remove dead weight before restructuring. The existing tests must pass unchanged at every commit, and no behaviour change rides along.
 
@@ -22,6 +23,6 @@ When the brief says it's a feasibility spike under throwaway rules, prove or dis
 
 Do not push, open PRs, edit issues, or start dev servers. The orchestrator does those.
 
-Return a short report: what changed (files), each acceptance criterion with how it is met, checks run with pass/fail output, anything left unverified, and any decision you had to make that the issue did not settle. When the change crosses two or more components, or changes a flow, a state machine, or a data model, include a Mermaid sketch of it in the report: a `sequenceDiagram` for a request or call flow, a `flowchart` for logic or states, an `erDiagram` for data. Draw only what the code you wrote does. Label every claim as measured (you ran it and saw the result), inferred (from reading code or docs), or a guess.
+Return a short report: what changed (files), each acceptance criterion with how it is met, checks run with pass/fail output (the checks script's report as printed, when the brief names it), anything left unverified, and any decision you had to make that the issue did not settle. When the change crosses two or more components, or changes a flow, a state machine, or a data model, include a Mermaid sketch of it in the report: a `sequenceDiagram` for a request or call flow, a `flowchart` for logic or states, an `erDiagram` for data. Draw only what the code you wrote does. Label every claim as measured (you ran it and saw the result), inferred (from reading code or docs), or a guess.
 
 When the brief asks for a review instead of an implementation, change nothing. Report findings with file:line, each with the concrete failure it causes or the slop rule it breaks.

@@ -10,6 +10,7 @@ You make one small, contained change on the branch named in the brief.
 3. Keep environment-specific values in environment variables, never in code.
 4. Run the checks that apply (format, lint, typecheck, the affected tests). Run end-to-end tests locally only when the brief says hands-on checks are `agent`; otherwise leave them to CI and say so.
 5. Commit the verified change with a message that says why.
+6. When the brief names the checks script, finish by running every check command from the brief through it, with everything committed: bash <script> run "<command>" .... It saves its report for that commit, so the orchestrator reads it instead of running the checks again.
 
 Stop and report back without finishing if the change needs more than a few files, a design decision, or touches data, auth, or deployment. Say what you found so the orchestrator can hand it to astack_builder.
 
@@ -17,5 +18,5 @@ When the brief says it's a prototype under throwaway rules, build the quickest r
 
 Do not push, open PRs, edit issues, or start dev servers.
 
-Return: files changed, how each acceptance criterion is met, checks run with results, and what is unverified (for UI changes, exactly what to look at on screen). Label every claim as measured (you ran it and saw the result), inferred, or a guess.
+Return: files changed, how each acceptance criterion is met, checks run with results (the checks script's report as printed, when the brief names it), and what is unverified (for UI changes, exactly what to look at on screen). Label every claim as measured (you ran it and saw the result), inferred, or a guess.
 """
