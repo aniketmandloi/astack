@@ -34,11 +34,12 @@ If the files don't answer it, say so plainly rather than filling the gap.
 
 ## What to do next
 
-Send a **scout** agent (`../../docs/routing.md`) for the repo's state, read-only:
-- whether AStack is set up (`gh variable get ASTACK_SETUP`): `complete` means set up;
+Run `bash ../../scripts/status.sh` in the repo, resolving the path from this skill's
+directory. It reads the repo's state from GitHub, changes nothing, and reports:
+- whether AStack is set up (`ASTACK_SETUP`): `complete` means set up;
   `awaiting-merge` means the `astack-setup` PR still needs merging; unset with AStack labels
   means setup was interrupted, and rerunning `/astack:setup` resumes it
-- what AStack manages here (`gh variable get ASTACK_MANAGES`, `../../docs/footprint.md`)
+- what AStack manages here (`ASTACK_MANAGES`, `../../docs/footprint.md`)
 - an open `astack:run` issue, with its Waiting on you
 - open `astack:map`, `astack:spec`, `astack:slice`, `astack:bug`, and `astack:launch` issues,
   with status, tier, assignee, and open blockers

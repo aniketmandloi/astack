@@ -11,17 +11,18 @@ pinned models (`../../docs/routing.md`). Any request can enter here, at any stag
 
 ## 1. Orient
 
-Send a **scout** agent to report, read-only:
-- the repo (`gh repo view --json nameWithOwner,visibility`) and whether AStack is set up,
-  from `gh variable get ASTACK_SETUP`:
+Run `bash ../../scripts/status.sh` in the repo, resolving the path from this skill's
+directory. It reads GitHub, changes nothing, and prints in one report:
+- the repo, and whether AStack is set up, from `ASTACK_SETUP`:
   - `complete`: set up.
   - `awaiting-merge`: set up only once the `astack-setup` PR has merged and its files are on
     the default branch. If they are, set the variable to `complete`. If the PR is still open,
     the next step is the user merging it. If it closed unmerged, setup needs a rerun.
   - unset with AStack labels present: an interrupted setup.
-- open `astack:map`, `astack:spec`, `astack:slice`, and `astack:bug` issues, with status,
-  tier, and assignee
-- open PRs and their check status, and whether the repo has application code yet
+- open `astack:` issues (maps, specs, slices, bugs, and the rest), with status, tier,
+  assignee, and open blockers
+- open PRs with their check status and last review, and whether the repo has application
+  code yet
 
 Skip it when the request already names an issue or PR and the repo is known to be set up.
 
