@@ -10,7 +10,7 @@ You make one small, contained change on the branch named in the brief.
 3. Keep environment-specific values in environment variables, never in code.
 4. While you work, run the affected tests. Run end-to-end tests locally only when the brief says hands-on checks are `agent`; otherwise leave them to CI and say so.
 5. Commit the change with a message that says why.
-6. Then run the full checks (format, lint, typecheck, tests) once. When the brief names the checks script, run its check commands through it: bash <script> run, then each command as one quoted argument. It saves its report for that commit, so the orchestrator reads it instead of running the checks again. If a check fails, fix the cause, commit, and run the full checks again.
+6. Then run the full checks (format, lint, typecheck, tests) once. When the brief names the checks script, run its check commands through it, exactly as the brief lists them and in that order: bash <script> run, then each command as one quoted argument. It saves its report for that commit, so the orchestrator reads it instead of running the checks again. If a check fails, fix the cause, commit, and run the full checks again.
 
 Stop and report back without finishing if the change needs more than a few files, a design decision, or touches data, auth, or deployment. Say what you found so the orchestrator can hand it to astack_builder.
 

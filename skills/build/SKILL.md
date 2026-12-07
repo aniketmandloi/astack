@@ -40,7 +40,7 @@ first if the brief needs facts about the code that you don't have.
 
 The brief opens with the goal in one sentence, then holds: the repo path and branch, the issue
 title, body, and acceptance criteria, relevant comments, facts already found, the full text of
-`../../docs/slop.md`, the project's check commands and the absolute path of
+`../../docs/slop.md`, the project's check commands in order and the absolute path of
 `../../scripts/checks.sh` (both under Verify), whether hands-on checks are `agent` (run
 end-to-end tests locally) or not (CI runs them; `../../docs/app-checks.md`), and the
 instruction to work test-first, commit each verified step, and return its report. If the
@@ -52,12 +52,12 @@ relabel `tier:hard`.
 Don't trust the report alone, and don't repeat its work either. The project's check commands
 are the Commands in the AStack block of `AGENTS.md` (test, lint and format, typecheck, build),
 or the repo's own when it has no block, plus the CI gate's commands when the repo has them
-(`../../docs/slop.md`). Run `bash ../../scripts/checks.sh show`, resolving the path from this
-skill's directory. It prints the report the agent's last run saved for the current commit. If
-there's none, or it leaves out a check command, run all of them yourself with
-`bash ../../scripts/checks.sh run "<command>" ...`. Either way, only one line per check and the
-end of each failure enter this session. Send failures back to the agent that wrote the code
-(`../../docs/routing.md`, "Fix rounds") with the output.
+(`../../docs/slop.md`). Run `bash ../../scripts/checks.sh show "<command>" ...` with those
+commands in that order, resolving the path from this skill's directory. It prints the report
+saved for exactly those commands on the current commit, which stands for running them again. If
+there's none, run `bash ../../scripts/checks.sh run` with the same commands yourself. Either
+way, only one line per check and the end of each failure enter this session. Send failures back
+to the agent that wrote the code (`../../docs/routing.md`, "Fix rounds") with the output.
 
 Then read `git diff --stat main...HEAD`, and check the change for environment leaks:
 hard-coded URLs or keys, a new variable missing from `.env.example`, a migration that isn't
