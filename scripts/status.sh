@@ -63,10 +63,15 @@ block "the run issue" gh issue list --label astack:run --state open --limit 1 --
 echo
 echo "open PRs (number, branch, head, mergeable, checks, last review, title):"
 block "open PRs" gh pr list --state open --json number,title,headRefName,headRefOid,mergeable,isDraft,statusCheckRollup,reviews --jq '
-  def checks: [.statusCheckRollup[]? | (.conclusion // .state // "") as $c | (.status // "") as $s
-    | if ($c | test("FAILURE|TIMED_OUT|CANCELLED|ACTION_REQUIRED|ERROR")) then "fail"
-      elif ($s != "" and $s != "COMPLETED") or $c == "PENDING" or $c == "" then "pending"
-      else "pass" end] | group_by(.) | map("\(length) \(.[0])") | join(", ")
+  def checks: [.statusCheckRollup[]?
+      | (if .__typename == "StatusContext" then .state
+         elif .status == "COMPLETED" then .conclusion
+         else "PENDING" end) as $v
+      | if ($v | IN("SUCCESS", "NEUTRAL", "SKIPPED")) then "pass"
+        elif ($v | IN("FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED", "STARTUP_FAILURE")) then "fail"
+        elif ($v | IN("PENDING", "EXPECTED")) then "pending"
+        else (($v // "unknown") | ascii_downcase) end]
+    | group_by(.) | map("\(length) \(.[0])") | join(", ")
     | if . == "" then "none" else . end;
   def review($head): [.reviews[] | select(.body | startswith("Reviewed at"))] | last
     | if . == null then "none" else
