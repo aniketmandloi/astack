@@ -46,6 +46,9 @@ directory. It reads the repo's state from GitHub, changes nothing, and reports:
 - open PRs, with check status and review verdict
 - the latest `main` CI run and development deploy, and the last release
 
+When it exits 1, a section marked ERROR is unknown, not empty. Run it once more; if the
+section still fails, tell the user what couldn't be read rather than act on it.
+
 Then answer in this order, using issue and PR titles with their links:
 
 1. **Where you are**: the stage in the flow (setup, chart, spec, slice, build, release) in
