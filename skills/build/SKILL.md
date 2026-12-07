@@ -50,13 +50,13 @@ change is bigger than it looked, re-brief the builder with its findings and rela
 
 Don't trust the report alone. Read the diff against `main`, check each acceptance criterion
 against it, and run the project's checks yourself, with the CI gate's commands when the repo
-has them (`../../docs/slop.md`). Send failures back to the same tier with the output. Check
-the change for environment leaks: hard-coded URLs or keys, a new variable missing from
-`.env.example`, a migration that isn't safe against production. If the change
-adds, removes, or changes a project command, or sets a new convention, the AStack block in
-`AGENTS.md` must be updated in the same branch (`../../docs/agents-md.md`). If it changes
-behaviour that the README or other user-facing docs describe, they are updated in the same
-branch too.
+has them (`../../docs/slop.md`). Send failures back to the agent that wrote the code
+(`../../docs/routing.md`, "Fix rounds") with the output. Check the change for environment
+leaks: hard-coded URLs or keys, a new variable missing from `.env.example`, a migration that
+isn't safe against production. If the change adds, removes, or changes a project command, or
+sets a new convention, the AStack block in `AGENTS.md` must be updated in the same branch
+(`../../docs/agents-md.md`). If it changes behaviour that the README or other user-facing docs
+describe, they are updated in the same branch too.
 
 ## 5. Review, before any PR
 
@@ -64,11 +64,11 @@ Run the **review** skill in branch mode, automatically. It's also the change's s
 fresh agent that didn't write the code checks the diff against every rule in
 `../../docs/slop.md`, whatever the tier. It first asks whether to review here or in another
 CLI, once per issue. Nothing is pushed and no PR exists yet, so fix rounds cost no CI minutes.
-On changes needed, send the findings to the tier that wrote the code, verify the fixes, and
-run review again; the second pass is a delta review of just the new commits. Repeat until the
-verdict is ready. After two rounds that aren't ready, show the user what remains and stop.
-Record the number of rounds with slop findings and each finding's slop rule for the PR's
-Deslop section; `retro` learns from it.
+On changes needed, send the findings to the agent that wrote the code (`../../docs/routing.md`,
+"Fix rounds"), verify the fixes, and run review again; the second pass is a delta review of
+just the new commits. Repeat until the verdict is ready. After two rounds that aren't ready,
+show the user what remains and stop. Record the number of rounds with slop findings and each
+finding's slop rule for the PR's Deslop section; `retro` learns from it.
 
 ## 6. Open the PR
 

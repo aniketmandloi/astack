@@ -27,6 +27,13 @@ criteria, the branch, the facts already found, and what to return.
 For the builder and tweaker, include the full text of `docs/slop.md`. For the clerk, include
 the exact `gh` commands from `docs/github.md` it should use.
 
+**Fix rounds**: review findings, failed checks, red CI, and conflicts that touch logic go back
+to the agent that wrote the code. In Claude Code, continue it with SendMessage, using the agent
+id its report came back with, and send the findings, the failing output, and the goal. It
+keeps what it already read and why it wrote the code, so it doesn't re-read the repo. Brief a
+fresh agent of the same tier, with the earlier report, only when that agent can't be reached,
+such as in a new session. In Codex, brief a fresh agent that way every round.
+
 ## Choosing the agent
 
 - An issue labelled `tier:hard` goes to the **builder**; `tier:small` goes to the **tweaker**.

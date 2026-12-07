@@ -18,7 +18,8 @@ Conventions: `../../docs/github.md`. Routing: `../../docs/routing.md`.
 
 Default to the current branch's PR. Read its body, the issue it closes, and that issue's tier
 label. The tier names who fixes things: `tier:hard` goes to the **builder**, `tier:small`
-to the **tweaker**, and the builder when unlabelled.
+to the **tweaker**, and the builder when unlabelled. When this session still has the agent
+that wrote the code, fixes go to that agent (`../../docs/routing.md`, "Fix rounds").
 
 ## Checkout
 
